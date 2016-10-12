@@ -18,24 +18,22 @@ Then, you need to slightly change the way that you run Toradocu:
 ## Precision/Recall test suite
 
 Toradocu includes test suites to compute its precision and recall on several
-classes from different Java systems. In particular there are three test suites
-that measure Toradocu precision/recall on a subset of the classes of three Java
-systems:
+classes from different Java libraries. In particular there are test suites
+that measure Toradocu precision/recall in 5 libraries:
 * `src/test/java/org/toradocu/PrecisionRecallCommonsCollections4.java`
+* `src/test/java/org/toradocu/PrecisionRecallCommonsMath3.java`
 * `src/test/java/org/toradocu/PrecisionRecallGuava19.java`
 * `src/test/java/org/toradocu/PrecisionRecallJGraphT.java`
+* `src/test/java/org/toradocu/PrecisionRecallPOI.java`
 
 To compute precision/recall, Toradocu results are compared with the expected
 output. The expected output is specified in a JSON file, one for each target
 class whose comments are analyzed with Toradocu. The name of an expected output
-file has a specific format: `<qualified_class_name>_expected.txt`. Note that the
+file has a specific format: `<qualified_class_name>_expected.json`. Note that the
 qualified class name is the same value you use for the option `--target-class`.
 
-To know how to structure an expected output file, you can look at the examples
-files contained in the directories:
-* `src/test/resources/CommonsCollections-4.1`
-* `src/test/resources/Guava-19`
-* `src/test/resources/JGraphT`
+To know how to structure an expected output file, you can look at the expected
+output files contained in the directory `src/test/resources/`.
 
 To run the precision/recall test suite and print 
 precision and recall values to standard output, use the command
