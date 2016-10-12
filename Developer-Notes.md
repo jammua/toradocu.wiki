@@ -7,7 +7,7 @@ Notice that building Toradocu requires Java JDK 1.8+.
 ## Faster build times
 It takes a long time to compile Toradocu with the command `./gradlew
 shadowJar`, largely because of the time to create the massive final
-.jar file. It is much faster to run `./gradlew assemble` to create file
+.jar file. It is much faster to run `./gradlew jar` to create file
 `build/libs/toradocu-1.0.jar`.
 
 Then, you need to slightly change the way that you run Toradocu:
@@ -35,23 +35,13 @@ qualified class name is the same value you use for the option `--target-class`.
 To know how to structure an expected output file, you can look at the expected
 output files contained in the directory `src/test/resources/`.
 
-To run the precision/recall test suite and print 
-precision and recall values to standard output, use the command
+To run all the precision/recall tests and print precision and recall values to
+standard output, use the command:
 ```./gradlew test --tests PrecisionRecallTestSuite```
 To run one precision/recall test:
 ```./gradlew test --tests org.toradocu.<test suite name>```
-For example: ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```
-The precision/recall test suites are run during the build.
-
-To create a new precision/recall test suite, create a new test class extending 
-`org.toradocu.testlib.AbstractPrecisionRecallTestSuite`. You need to invoke the
-constructor of `AbstractPrecisionRecallTestSuite`. The constructor takes three
-parameters:
-
-1. The path to the *sources* of the system under analysis.
-2. The path to the *binaries* of the system under analysis.
-3. The path to the directory containing the *expected output files* for the
-   system under analysis.
+For example, ```./gradlew test --tests org.toradocu.PrecisionRecallGuava19```.
+The precision/recall test suites are also run during `./gradlew build`.
 
 In the newly created class, create a method for each target class. In the method
 add the following line of code to execute Toradocu on the target class:
@@ -60,10 +50,3 @@ contains the results (e.g., precision, recall, ...) of the execution of Toradocu
 on a given class. You probably want to add assertions on the precision/recall
 values obtained.  The existing test suites have examples of
 assertions on the precision/recall values.
-
-## Get the standard doclet source code
-1. Download the source code from
-   [here](http://hg.openjdk.java.net/jdk8/jdk8/langtools/tags)
-2. Standard doclet is in `/src/share/classes/com/sun/tools/doclets/`
-3. Change package declarations with the command: ``perl -pi -e
-   's/com.sun.tools.doclets/org.newpackge/g' `find . -name “*.java”` ``
